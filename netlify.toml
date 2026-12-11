@@ -1,0 +1,8 @@
+# Gemectives static site. No build step; publish the repo root as-is.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

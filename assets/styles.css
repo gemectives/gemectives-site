@@ -1,0 +1,155 @@
+/* Layout: editorial personal-masthead — sticky wordmark, a stated-thesis hero, one featured read that opens full-screen via hash route. */
+:root{
+  --bg:#FBFAF7;
+  --surface:#FFFFFF;
+  --ink:#1A1824;
+  --muted:#5E5A6B;
+  --line:#E7E3DC;
+  --accent:#5848C2;      /* indigo — the "many minds" note */
+  --accent-2:#C8632F;    /* burnt amber — the second angle */
+  --accent-soft:#EDE9FB;
+  color-scheme:light;
+}
+/* Gemectives is a light, pastel brand — committed to one dreamy theme on every device. */
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);
+  font-family:"Inter",-apple-system,system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.wrap{max-width:68rem;margin:0 auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px))}
+.narrow{max-width:40rem}
+
+/* ---- header ---- */
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  z-index:21;background:var(--bg)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.85rem}
+.navlogo{height:clamp(26px,5vw,34px);width:auto;display:block}
+.logohero{display:block;width:min(100%,560px);height:auto;margin:0 auto .2rem;
+  filter:drop-shadow(0 4px 18px color-mix(in srgb,var(--accent) 22%,transparent))}
+.herosub{text-align:center;color:var(--muted);font-size:clamp(.95rem,2vw,1.12rem);
+  max-width:min(100%,46rem);margin:0 auto;line-height:1.6}
+.hero{text-align:center}
+.brand{display:flex;align-items:baseline;gap:.05rem;text-decoration:none;
+  font-family:"Fraunces","Georgia",serif;font-weight:600;font-size:1.45rem;letter-spacing:-.01em;color:var(--ink);cursor:pointer}
+.brand b{color:var(--accent);font-weight:600}
+.brand i{color:var(--accent-2);font-style:normal}
+.nav{display:flex;align-items:center;gap:1.4rem}
+.nav a{color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.02em}
+.nav a:hover{color:var(--ink)}
+.toggle{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+  width:2rem;height:2rem;cursor:pointer;font-size:.9rem;display:grid;place-items:center}
+.toggle:hover{color:var(--ink);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+
+/* ---- hero ---- */
+.hero{padding-block:clamp(3rem,8vw,5.5rem) clamp(2.5rem,6vw,4rem)}
+.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+  font-weight:600;margin:0 0 1.1rem}
+.hero h1{font-family:"Fraunces","Georgia",serif;font-weight:600;
+  font-size:clamp(2.1rem,6.5vw,3.7rem);line-height:1.05;letter-spacing:-.02em;
+  margin:0 0 1.2rem;text-wrap:balance;max-width:20ch}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p.lede{font-size:clamp(1.05rem,2.5vw,1.3rem);color:var(--muted);max-width:46ch;margin:0 0 1.8rem}
+.signoff{display:inline-flex;align-items:center;gap:.6rem;font-size:.86rem;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem}
+.signoff span{width:.5rem;height:.5rem;border-radius:50%;
+  background:conic-gradient(from 90deg,var(--accent),var(--accent-2),var(--accent))}
+
+/* ---- section label ---- */
+.label{display:flex;align-items:center;gap:1rem;margin:0 0 1.8rem;
+  font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ---- featured card ---- */
+.feature{display:block;text-decoration:none;color:inherit;background:var(--surface);
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.feature:hover{transform:translateY(-3px);border-color:var(--accent);
+  box-shadow:0 18px 40px -22px color-mix(in srgb,var(--accent) 60%,transparent)}
+.feature .banner{padding:clamp(1.6rem,4vw,2.6rem);
+  background:linear-gradient(135deg,var(--accent-soft),transparent 70%);
+  border-bottom:1px solid var(--line)}
+.kick{display:inline-flex;gap:.5rem;align-items:center;font-size:.72rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent-2);font-weight:700;margin:0 0 1rem}
+.feature h2{font-family:"Fraunces","Georgia",serif;font-weight:600;
+  font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.feature .meta{padding:1.1rem clamp(1.6rem,4vw,2.6rem) 1.4rem;display:flex;flex-wrap:wrap;
+  align-items:center;gap:.5rem 1rem;font-size:.85rem;color:var(--muted)}
+.feature .stand{padding:0 clamp(1.6rem,4vw,2.6rem) 1.6rem;color:var(--muted);
+  font-size:1rem;max-width:60ch}
+.readmore{color:var(--accent);font-weight:600;margin-left:auto}
+
+/* ---- upcoming ---- */
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1.3rem}
+.soon .chip{border:1px dashed var(--line);border-radius:14px;padding:1.2rem 1.3rem;color:var(--muted)}
+.soon .chip b{display:block;color:var(--ink);font-family:"Fraunces",serif;font-weight:600;
+  font-size:1.05rem;margin-bottom:.3rem}
+.soon .chip span{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2);font-weight:600}
+
+/* ---- footer ---- */
+footer.site{position:relative;border-top:1px solid var(--line);margin-top:clamp(3rem,8vw,5rem)}
+footer.site::before{content:"";position:absolute;left:0;right:0;bottom:0;top:-26rem;z-index:-1;
+  transform:scaleY(-1);background:var(--hero-veil), var(--img-hero);
+  background-size:cover,cover;background-position:center,center;pointer-events:none}
+.foot{display:flex;flex-direction:column;align-items:center;gap:1.1rem;
+  padding-block:2.2rem;text-align:center}
+.socials{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.socials a{text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;
+  padding:.4rem .9rem;font-size:.82rem;font-weight:500}
+.socials a:hover{color:var(--ink);border-color:var(--accent)}
+.foot .fine{font-size:.78rem;color:var(--muted);width:100%;text-align:center;letter-spacing:.03em;margin:0}
+@media(min-width:620px){.foot .fine{white-space:nowrap}}
+
+/* ---- article view ---- */
+.article{padding-block:clamp(1rem,4vw,2.5rem) 0}
+.back{display:inline-flex;align-items:center;gap:.4rem;background:none;border:none;cursor:pointer;
+  color:var(--accent);font:inherit;font-size:.88rem;font-weight:600;margin-bottom:2rem;padding:0}
+.article .kick{color:var(--accent-2)}
+.article h1{font-family:"Fraunces","Georgia",serif;font-weight:600;
+  font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.1;letter-spacing:-.02em;margin:.4rem 0 1.2rem;text-wrap:balance}
+.article .stand{font-size:1.18rem;line-height:1.55;color:var(--muted);font-style:italic;
+  border-left:3px solid var(--accent);padding-left:1.1rem;margin:0 0 2rem}
+.article .byline{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.84rem;color:var(--muted);
+  padding-bottom:1.6rem;margin-bottom:2rem;border-bottom:1px solid var(--line)}
+.article .byline b{color:var(--ink);font-weight:600}
+.prose p{font-size:1.08rem;line-height:1.75;margin:0 0 1.4rem}
+.prose p:first-of-type::first-letter{font-family:"Fraunces",serif;font-weight:600;float:left;
+  font-size:3.3rem;line-height:.82;padding:.1rem .5rem 0 0;color:var(--accent)}
+.prose em{font-style:italic}
+.prose strong{font-weight:700;color:var(--ink)}
+.prose .rule{height:1px;background:var(--line);border:0;margin:2.2rem 0}
+.prose .note{font-size:.86rem;color:var(--muted);font-style:italic;line-height:1.6}
+.prose .closer{font-style:italic;color:var(--muted)}
+.endcap{margin:2.5rem 0 1rem;display:flex;align-items:center;gap:.7rem;color:var(--muted);font-size:.9rem}
+.endcap span{flex:1;height:1px;background:var(--line)}
+.endcap b{font-family:"Fraunces",serif;color:var(--accent);font-weight:600}
+
+
+/* ---- brand imagery ---- */
+:root{
+  --img-hero:url('/assets/hero.jpeg');
+  --img-tex:url('/assets/texture.jpeg');
+  --hero-veil:linear-gradient(180deg, color-mix(in srgb,var(--bg) 20%,transparent) 0%, color-mix(in srgb,var(--bg) 55%,transparent) 55%, var(--bg) 100%);
+  --tex-veil:linear-gradient(180deg, color-mix(in srgb,var(--bg) 82%,transparent), color-mix(in srgb,var(--bg) 90%,transparent));
+}
+.hero{position:relative;isolation:isolate;
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + clamp(3rem,8vw,5.5rem))}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:var(--hero-veil), var(--img-hero);
+  background-size:cover, cover;background-position:center, center;
+  /* let the hero bg bleed to the screen edges behind the gutter */
+  margin-left:calc(-1 * max(20px,env(safe-area-inset-left,0px)));
+  margin-right:calc(-1 * max(20px,env(safe-area-inset-right,0px)))}
+.bodybg{position:relative;isolation:isolate}
+.bodybg::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:var(--tex-veil), var(--img-tex);
+  background-size:cover, cover;background-position:center, center;background-attachment:scroll;
+  opacity:.9;pointer-events:none}
+.endmark{display:block;width:min(100%,430px);height:auto;margin:3.4rem auto .6rem}
