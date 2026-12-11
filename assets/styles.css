@@ -153,3 +153,22 @@ footer.site::before{content:"";position:absolute;left:0;right:0;bottom:0;top:-26
   background-size:cover, cover;background-position:center, center;background-attachment:scroll;
   opacity:.9;pointer-events:none}
 .endmark{display:block;width:min(100%,430px);height:auto;margin:3.4rem auto .6rem}
+
+/* ---- collection page: filter chips + card grid ---- */
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 2rem}
+.chip-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  border-radius:999px;padding:.5rem 1.05rem;font:inherit;font-size:.82rem;font-weight:600;
+  letter-spacing:.02em;cursor:pointer;transition:all .18s ease;white-space:nowrap}
+.chip-btn:hover{color:var(--ink);border-color:var(--accent)}
+.chip-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.collgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,27rem),1fr));
+  gap:1.3rem;align-items:start}
+.collgrid .feature h2{font-size:clamp(1.3rem,2.6vw,1.7rem)}
+.collgrid .feature .banner{padding:clamp(1.3rem,3vw,1.8rem)}
+.collgrid .feature .stand{font-size:.95rem;padding-bottom:1.3rem}
+.collgrid .feature .meta{padding-block:.9rem 1.2rem}
+.collcount{color:var(--muted);font-size:.85rem;margin:0 0 1.6rem}
+.viewall{display:inline-flex;align-items:center;gap:.5rem;margin-top:.4rem;
+  color:var(--accent);font-weight:600;text-decoration:none;font-size:.95rem;
+  border:1px solid var(--line);border-radius:999px;padding:.6rem 1.3rem;transition:all .2s ease}
+.viewall:hover{border-color:var(--accent);background:var(--accent-soft)}

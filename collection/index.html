@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Collection | Gemectives</title>
+<meta name="description" content="The full Gemectives collection. Every essay, interview and series piece, sorted by kind. Culture, people and the strange logic of everyday life.">
+<link rel="canonical" href="https://gemectives.com/collection/">
+<meta name="theme-color" content="#FBFAF7">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/assets/logo-nav.webp" type="image/webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gemectives">
+<meta property="og:title" content="Collection | Gemectives">
+<meta property="og:description" content="The full Gemectives collection. Every essay, interview and series piece, sorted by kind.">
+<meta property="og:url" content="https://gemectives.com/collection/">
+<meta property="og:image" content="https://gemectives.com/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Collection | Gemectives">
+<meta name="twitter:image" content="https://gemectives.com/assets/share.jpg">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<header class="site"><div class="wrap bar">
+  <a class="brand" href="/" aria-label="Gemectives home"><img class="navlogo" alt="Gemectives" src="/assets/nav-wordmark.png"></a>
+  <nav class="nav">
+    <a href="/">Latest</a>
+    <a href="/collection/">Collection</a>
+    <a href="/#about">About</a>
+  </nav>
+</div></header>
+
+<div class="home">
+  <section class="wrap" style="padding-block:clamp(2.5rem,6vw,4rem) 1rem">
+    <p class="eyebrow" style="text-align:left">The collection</p>
+    <h1 style="font-family:'Fraunces','Georgia',serif;font-weight:600;font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 .9rem;text-wrap:balance">Everything, in one place</h1>
+    <p style="color:var(--muted);font-size:clamp(1rem,2.2vw,1.18rem);max-width:52ch;margin:0">Every piece I've written, newest first. Filter by kind to find your way around, essays, interviews and the ongoing series.</p>
+  </section>
+
+  <section class="wrap" style="padding-block:1rem 3.5rem">
+    <div class="chips" id="chips" role="group" aria-label="Filter by kind"></div>
+    <p class="collcount" id="count" aria-live="polite"></p>
+    <div class="collgrid" id="grid"></div>
+    <noscript>
+      <div class="collgrid">
+        <a class="feature" href="/ai-genie-in-the-bottle/"><div class="banner"><p class="kick">● Interview · AI</p><h2>Talking to the (AI)genie in the Bottle</h2></div><div class="meta"><b style="color:var(--ink)">Gemectives</b> · 12 Dec 2026 · 32 min read<span class="readmore">Read →</span></div></a>
+        <a class="feature" href="/enjoy-the-break/"><div class="banner"><p class="kick">● Essay · The cost of Christmas</p><h2>I Never Did the Big Christmas, and My Family Has Never Missed It</h2></div><div class="meta"><b style="color:var(--ink)">Gemectives</b> · 9 Dec 2026 · 9 min read<span class="readmore">Read →</span></div></a>
+        <a class="feature" href="/who-filmed-you-asleep/"><div class="banner"><p class="kick">● The Part They Skip · The influencer economy</p><h2>“Wake Up With Me!” … but who filmed you asleep?</h2></div><div class="meta"><b style="color:var(--ink)">Gemectives</b> · 9 Dec 2026 · 7 min read<span class="readmore">Read →</span></div></a>
+        <a class="feature" href="/you-can-see-everything/"><div class="banner"><p class="kick">● Essay · Elizabeth Holmes</p><h2>You Can See Everything. So Look.</h2></div><div class="meta"><b style="color:var(--ink)">Gemectives</b> · 9 Dec 2026 · 22 min read<span class="readmore">Read →</span></div></a>
+        <a class="feature" href="/powerball/"><div class="banner"><p class="kick">● Essay · The psychology of hope</p><h2>Why a $150 Million Powerball Feels Like the Whole Country Making a Wish at Once</h2></div><div class="meta"><b style="color:var(--ink)">Gemectives</b> · 3 Dec 2026 · 4 min read<span class="readmore">Read →</span></div></a>
+      </div>
+    </noscript>
+  </section>
+
+  <section class="wrap" style="padding-block:0 3rem">
+    <a class="viewall" href="/">← Back to latest</a>
+  </section>
+</div>
+
+<footer class="site"><div class="wrap foot">
+  <div class="socials">
+    <a href="https://www.instagram.com/gemectives/" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+  <p class="fine">Gemectives | Curious perspectives from multiple angles. © 2026.</p>
+</div></footer>
+
+<script src="/assets/articles.js"></script>
+<script>
+document.body.classList.add("bodybg");
+document.documentElement.setAttribute('data-theme','light');
+
+(function(){
+  var data = (window.GEM_ARTICLES || []).slice().sort(function(a,b){
+    return b.date < a.date ? -1 : b.date > a.date ? 1 : 0;
+  });
+  var grid = document.getElementById('grid');
+  var chipsEl = document.getElementById('chips');
+  var countEl = document.getElementById('count');
+  if(!grid) return;
+
+  // plural labels for the filter chips
+  var PLURAL = {"Essay":"Essays","Interview":"Interviews"};
+  var cats = [];
+  data.forEach(function(a){ if(cats.indexOf(a.category)<0) cats.push(a.category); });
+
+  var active = "All";
+
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function card(a){
+    return '<a class="feature" href="/'+a.slug+'/">'
+      + '<div class="banner"><p class="kick">● '+esc(a.kicker)+'</p>'
+      + '<h2>'+esc(a.title)+'</h2></div>'
+      + '<p class="stand">'+esc(a.stand)+'</p>'
+      + '<div class="meta"><b style="color:var(--ink)">Gemectives</b> · '
+      + esc(a.displayDate)+' · '+esc(a.read)
+      + '<span class="readmore">Read →</span></div></a>';
+  }
+
+  function render(){
+    var list = active==="All" ? data : data.filter(function(a){return a.category===active;});
+    grid.innerHTML = list.map(card).join('');
+    countEl.textContent = list.length + (list.length===1?' piece':' pieces')
+      + (active==="All"?'':' in '+(PLURAL[active]||active));
+  }
+
+  function chip(label,value){
+    var b = document.createElement('button');
+    b.className='chip-btn'; b.type='button'; b.textContent=label;
+    b.setAttribute('aria-pressed', value===active ? 'true':'false');
+    b.addEventListener('click',function(){
+      active=value;
+      Array.prototype.forEach.call(chipsEl.children,function(c){
+        c.setAttribute('aria-pressed', c===b ? 'true':'false'); });
+      render();
+    });
+    return b;
+  }
+
+  chipsEl.appendChild(chip('All','All'));
+  cats.forEach(function(c){ chipsEl.appendChild(chip(PLURAL[c]||c, c)); });
+  render();
+})();
+</script>
+</body>
+</html>
